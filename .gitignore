@@ -1,0 +1,6 @@
+# Ignorer les node_modules des sous-dossiers
+backend/node_modules/
+frontend/node_modules/
+
+# Fichier .env
+.env

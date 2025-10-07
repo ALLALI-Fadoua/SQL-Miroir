@@ -1,0 +1,494 @@
+/* App.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+body {
+  background-color: rgb(225, 224, 224);
+  margin: 0;
+  font-family: 'Roboto', sans-serif; /* S'assure que toute l'application utilise la police définie */
+}
+
+/* Sidebar Styles */
+.sidebar {
+  height: 100%;
+  width: 250px; /* Largeur de la sidebar */
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  color: #dedbdb;
+  padding-top: 20px;
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+}
+
+.sidebar-logo .logo-icon {
+  font-size: 28px;
+}
+
+.sidebar-logo .logo-text {
+  font-size: 24px;
+  font-weight: bold;
+  padding: 10px 46px;
+  color: #dedbdb;
+  margin-right: 20px;
+}
+
+.sidebar-logo .logo-text::after {
+  content: '';
+  display: block; 
+  width: 100%; 
+  height: 1px; 
+  background-color: #dedbdb; 
+  position: absolute; /* Positionne la ligne sous le logo */
+  bottom: 0; /* La ligne est positionnée en bas de .sidebar-logo */
+  left: 0; 
+}
+
+.sidebar-links {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sidebar-links li {
+  padding: 5px 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-links li a,
+.sidebar-links-profile li a {
+  text-align: center;
+  border-radius: 25px;
+  padding: 10px 40px;
+  color: #dedbdb;
+  text-decoration: none;
+  font-size: 18px;
+  display: block;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar-links li a:hover,
+.sidebar-links li a.active {
+  background-color: #474646;
+  color: rgb(255, 255, 255);
+}
+
+.sidebar-links-profile li a:hover,
+.sidebar-links-profile li a.active {
+  background: transparent;
+}
+
+.sidebar-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  position: absolute; 
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar-profile .profile-photo-circle {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background: #995454;
+}
+
+.sidebar-profile .username {
+  font-size: 16px;
+  color: #767373;
+  text-align: center;
+  flex-grow: 1;
+  padding-top: 8px;  
+}
+
+/* Sign out icon */
+.sidebar-links i {
+  color: #818181;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sidebar-links i:hover {
+  color: #ff4d4d;
+}
+
+/* App Styles */
+.App {
+  text-align: center;
+  font-family: 'Roboto', sans-serif; /* Updated font family */
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  font-family: 'Roboto', sans-serif; /* Updated font family */
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo span {
+  font-size: 24px; /* Increased font size for logo text */
+  font-weight: 700; /* Bold font weight */
+  color: #333; /* Updated text color */
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.navbar-links li {
+  margin-right: 20px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #333; /* Same color code */
+  font-size: 16px;
+  font-weight: 500; /* Medium weight for links */
+  transition: color 0.3s; /* Smooth color transition */
+}
+
+.navbar-links a:hover {
+  color: #007bff; /* Change color on hover */
+}
+
+.navbar-auth a {
+  text-decoration: none;
+  color: #333; /* Same color code */
+  font-size: 16px;
+}
+.navbar-links a.active {
+  color: #333; /* Darker text color for contrast */
+  background: #e9ecef; /* Light gray background */
+  border-radius: 8px; /* Rounded corners */
+  padding: 10px 15px; /* Padding around the text */
+  transition: background 0.3s ease; /* Smooth transition for background */
+}
+
+/* Login Container Styles */
+.login-container {
+  max-width: 400px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  font-family: 'Roboto', sans-serif; /* Updated font family */
+}
+
+.login-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.login-tabs button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background-color: #f5f5f5;
+  cursor: pointer;
+  font-weight: 500; /* Medium weight */
+}
+
+.login-tabs button.active {
+  background-color: #fff;
+  border-bottom: 2px solid black;
+}
+
+.logo-icon {
+  margin-right: 8px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500; /* Medium weight */
+}
+
+.form-group input {
+  width: 94%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px; /* Increased input font size */
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: black;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 700; /* Bold font weight */
+}
+
+.error-message {
+  color: red;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.profile-photo-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.navbar-profile {
+  display: flex;
+}
+
+.username {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Styles généraux de l'interface SQL */
+.sql-container {
+  height: 100vh;
+  margin-left: 250px; /* Décalage pour la sidebar */
+  padding: 10px;
+  background-color: #fff; /* Fond blanc pour une bonne lisibilité */
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.sql-header {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.sql-textarea {
+  width: 90%;
+  height: 200px;
+  font-size: 16px;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: 'Roboto', sans-serif; /* Utilisation de la police définie */
+  color: #333;
+  background-color: #f9f9f9;
+  resize: vertical;
+}
+
+.sql-btn {
+  background-color: black;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.sql-btn:hover {
+  background-color: #444;
+}
+
+.sql-result, .sql-databases, .sql-error {
+  margin-top: 30px;
+  padding: 20px 80px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.db-container .sql-result {
+  margin-top: 30px;
+  padding: 20px 50px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center; /* Alignement à gauche */
+  margin-left: 200px;
+}
+
+.sql-result h3, .sql-databases h3, .sql-error h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.db-container .sql-result h3 {
+  margin-right: 10px;
+}
+
+.sql-result p, .sql-error p {
+  font-size: 16px;
+  color: #555;
+}
+
+.sql-databases ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sql-databases li {
+  font-size: 16px;
+  color: #333;
+}
+
+.sql-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.sql-databases {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+/* Alerte de succès */
+.sql-success {
+  background-color: #d4edda; /* Fond vert clair */
+  color: #155724; /* Texte vert foncé */
+  border: 1px solid #c3e6cb; /* Bordure verte claire */
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* App.css */
+.db-container {
+  margin: 20px auto;
+  text-align: center;
+  width: 100%;
+}
+
+.db-header {
+  margin: 20px;
+  padding-left: 190px;
+}
+
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 auto;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+.db-table th, .db-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.db-table th {
+  background-color: #f2f2f2;
+  color: #333;
+  padding-left: 20px;
+}
+
+.db-container tr th,
+.db-container tr td {
+  padding-left: 220px;
+}
+
+.db-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.db-table tr:hover {
+  background-color: #ddd;
+}
+
+.db-table td {
+  text-align: center;
+}
+
+/* Style pour le bouton "Back" */
+.back-button {
+  position: absolute; /* Permet de le positionner librement */
+  top: 20px; /* Décale le bouton du haut */
+  left: 250px; /* Décale le bouton de la droite */
+  background-color: transparent; /* Bleu pour le bouton */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.centered-query {
+  text-align: center; 
+  font-family: monospace;
+  font-size: 20px; 
+  white-space: pre-wrap; 
+  overflow-x: auto;
+  background-color: #f4f4f4;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px auto; 
+  width: 100%;
+}
